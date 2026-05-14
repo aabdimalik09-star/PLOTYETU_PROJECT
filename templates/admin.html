@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-uppercase mb-4" style="letter-spacing: 2px;">PlotYetu Admin</h2>
+    <hr class="mb-5">
+
+    <!-- Flash Messages for Confirmation -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} rounded-0 border-dark mb-4">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="row">
+        <!-- FORM 1: ADD NEW PLOT (STOCK) -->
+        <div class="col-md-6 mb-4">
+            <div class="card border-dark rounded-0 p-4 shadow-sm">
+                <h5 class="fw-bold text-uppercase mb-3">Add New Plot</h5>
+                <form action="/add_plot" method="POST">
+                    <div class="mb-3">
+                        <label class="small fw-bold">PLOT NUMBER</label>
+                        <input type="text" name="plot_number" placeholder="e.g. A10" class="form-control rounded-0 border-dark shadow-none" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold">TOTAL PRICE (KES)</label>
+                        <input type="number" name="price" placeholder="Price" class="form-control rounded-0 border-dark shadow-none" required>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100 rounded-0 py-2">SAVE TO STOCK</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- FORM 2: RECORD PAYMENT (SALES) -->
+        <div class="col-md-6 mb-4">
+            <div class="card border-dark rounded-0 p-4 shadow-sm">
+                <h5 class="fw-bold text-uppercase mb-3">Record Payment</h5>
+                <form action="/add_payment" method="POST">
+                    <div class="mb-3">
+                        <label class="small fw-bold">SELECT PLOT (ID)</label>
+                        <select name="plot_id" class="form-select rounded-0 border-dark shadow-none" required>
+                            <option value="" selected disabled>Choose Plot</option>
+                            {% for plot in all_plots %}
+                            <option value="{{ plot.id }}">Plot {{ plot.plot_number }} (Price: {{ plot.price }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold">AMOUNT PAID</label>
+                        <input type="number" name="amount" placeholder="Amount" class="form-control rounded-0 border-dark shadow-none" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold">M-PESA CODE</label>
+                        <input type="text" name="mpesa_code" placeholder="Transaction Code" class="form-control rounded-0 border-dark shadow-none" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 rounded-0 py-2 text-uppercase">POST PAYMENT</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

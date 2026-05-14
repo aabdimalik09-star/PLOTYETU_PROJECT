@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | PlotYetu{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Left Side: Property Statement Table -->
+        <div class="col-md-8">
+            <h5 class="mb-4 text-muted">Property Statement</h5>
+            <div class="card p-4 border-0 shadow-sm">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Plot Details</th>
+                            <th>Price (KES)</th>
+                            <th>Paid (KES)</th>
+                            <th>Balance (KES)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for plot in plots %}
+                        <tr>
+                            <td>
+                                <strong>{{ plot.plot_number }}</strong><br>
+                                <small class="text-muted">{{ plot.location }}</small>
+                            </td>
+                            <td>{{ "{:,.0f}".format(plot.price) }}</td>
+                            <td class="text-success">{{ "{:,.0f}".format(plot.paid) }}</td>
+                            <td class="text-danger fw-bold">
+                                {{ "{:,.0f}".format(plot.price - plot.paid) }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right Side: Chart.js Visualization -->
+        <div class="col-md-4">
+            <h5 class="mb-4 text-muted">Payment Progress</h5>
+            <div class="card p-4 text-center border-0 shadow-sm">
+                <div style="position: relative; height: 250px;">
+                    <canvas id="myChart"></canvas>
+                </div>
+                <hr>
+                <div class="mt-2">
+                    <p class="mb-1 text-muted small">Total Paid</p>
+                    <h4 class="text-success">KES {{ "{:,.0f}".format(paid) }}</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js Logic -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('myChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Paid', 'Balance'],
+                datasets: [{
+                    data: [{{ paid }}, {{ balance }}],
+                    backgroundColor: ['#28a745', '#dc3545'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

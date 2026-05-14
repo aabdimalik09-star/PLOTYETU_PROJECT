@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .hero { padding: 80px 0; background-color: #fcfcfc; text-align: center; border-bottom: 1px solid #eee; }
+    .prop-card { border: 1px solid #eee; background: #fff; margin-bottom: 30px; transition: 0.3s; }
+    .prop-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+    .prop-img { height: 220px; width: 100%; object-fit: cover; }
+    .price-tag { font-weight: 700; color: #111; font-size: 1.1rem; }
+    .status-badge { font-size: 0.65rem; font-weight: 700; padding: 4px 8px; border-radius: 2px; text-transform: uppercase; }
+    .status-available { background: #e8f5e9; color: #2e7d32; }
+    .status-sold { background: #ffebee; color: #c62828; }
+</style>
+
+<div class="hero">
+    <div class="container">
+        <h1 class="fw-bold display-5">PlotYetu Property Listings</h1>
+        <p class="text-muted">Premium land and plots for sale across Kenya</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        
+        <!-- Plot 1: Runda -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-available">Available</span>
+                    <h6 class="text-muted small mb-1">PLT-001</h6>
+                    <h5 class="fw-bold">Runda, Nairobi</h5>
+                    <p class="small text-muted mb-3">Size: 50x100</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 5,500,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 2: Syokimau -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-sold">Sold</span>
+                    <h6 class="text-muted small mb-1">PLT-002</h6>
+                    <h5 class="fw-bold">Syokimau, Machakos</h5>
+                    <p class="small text-muted mb-3">Size: 40x80</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 2,500,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 3: Kitengela -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-available">Available</span>
+                    <h6 class="text-muted small mb-1">PLT-003</h6>
+                    <h5 class="fw-bold">Kitengela, Kajiado</h5>
+                    <p class="small text-muted mb-3">Size: 50x100</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 1,800,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 4: Thika Greens -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-available">Available</span>
+                    <h6 class="text-muted small mb-1">PLT-004</h6>
+                    <h5 class="fw-bold">Thika Greens, Kiambu</h5>
+                    <p class="small text-muted mb-3">Size: 100x100</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 8,500,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 5: Kamulu -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-available">Available</span>
+                    <h6 class="text-muted small mb-1">PLT-005</h6>
+                    <h5 class="fw-bold">Kamulu, Nairobi</h5>
+                    <p class="small text-muted mb-3">Size: 50x100</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 1,200,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 6: Ruiru -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-sold">Sold</span>
+                    <h6 class="text-muted small mb-1">PLT-006</h6>
+                    <h5 class="fw-bold">Ruiru, Kiambu</h5>
+                    <p class="small text-muted mb-3">Size: 40x60</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 3,200,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 7: Kiserian -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1500076656116-558758c991c1?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-available">Available</span>
+                    <h6 class="text-muted small mb-1">PLT-007</h6>
+                    <h5 class="fw-bold">Kiserian, Kajiado</h5>
+                    <p class="small text-muted mb-3">Size: 50x100</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 1,500,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 8: Malindi -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-available">Available</span>
+                    <h6 class="text-muted small mb-1">PLT-008</h6>
+                    <h5 class="fw-bold">Malindi, Kilifi</h5>
+                    <p class="small text-muted mb-3">Size: 1 Acre</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 4,500,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 9: Naivasha -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1592595894519-3221b4a94fd8?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-available">Available</span>
+                    <h6 class="text-muted small mb-1">PLT-009</h6>
+                    <h5 class="fw-bold">Naivasha, Nakuru</h5>
+                    <p class="small text-muted mb-3">Size: 50x100</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 2,800,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 10: Joska -->
+        <div class="col-md-4">
+            <div class="prop-card">
+                <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500" class="prop-img">
+                <div class="p-4">
+                    <span class="status-badge status-available">Available</span>
+                    <h6 class="text-muted small mb-1">PLT-010</h6>
+                    <h5 class="fw-bold">Joska, Machakos</h5>
+                    <p class="small text-muted mb-3">Size: 50x100</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-tag">KES 950,000</span>
+                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
