@@ -3,58 +3,79 @@
 {% block title %}Dashboard | PlotYetu{% endblock %}
 
 {% block content %}
-<div class="container mt-5">
-    <div class="row">
-        <!-- Left Side: Property Statement Table -->
+<style>
+    :root { 
+        --corporate-dark: #0f2c59; 
+        --corporate-accent: #d92525; 
+        --corporate-bg: #f4f7fa; 
+    }
+    body { background-color: var(--corporate-bg); }
+    .dashboard-header { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 40px 0; }
+</style>
+
+<div class="dashboard-header mb-5">
+    <div class="container">
+        <span class="text-danger fw-bold text-uppercase small" style="letter-spacing:1px;">Investor Portal</span>
+        <h2 class="fw-bold text-dark mt-1">Property Holdings Dashboard</h2>
+        <p class="text-muted mb-0">Welcome back, <strong class="text-dark">{{ session.get('user_name') }}</strong>. Track your active land allocations and transaction logs below.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row g-4">
         <div class="col-md-8">
-            <h5 class="mb-4 text-muted">Property Statement</h5>
-            <div class="card p-4 border-0 shadow-sm">
-                <table class="table align-middle">
-                    <thead>
-                        <tr>
-                            <th>Plot Details</th>
-                            <th>Price (KES)</th>
-                            <th>Paid (KES)</th>
-                            <th>Balance (KES)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for plot in plots %}
-                        <tr>
-                            <td>
-                                <strong>{{ plot.plot_number }}</strong><br>
-                                <small class="text-muted">{{ plot.location }}</small>
-                            </td>
-                            <td>{{ "{:,.0f}".format(plot.price) }}</td>
-                            <td class="text-success">{{ "{:,.0f}".format(plot.paid) }}</td>
-                            <td class="text-danger fw-bold">
-                                {{ "{:,.0f}".format(plot.price - plot.paid) }}
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+            <h5 class="mb-4 text-muted fw-bold text-uppercase small" style="letter-spacing: 0.5px;">Property Statement</h5>
+            <div class="card p-4 border-0 shadow-sm rounded-3 bg-white">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr class="small text-uppercase text-secondary" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                                <th>Plot Details</th>
+                                <th>Price (KES)</th>
+                                <th>Paid (KES)</th>
+                                <th>Balance (KES)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for plot in plots %}
+                            <tr>
+                                <td>
+                                    <strong class="text-dark">#{{ plot.plot_number }}</strong><br>
+                                    <small class="text-muted"><i class="fa-solid fa-location-dot me-1"></i>{{ plot.location }}</small>
+                                </td>
+                                <td class="fw-semibold text-dark">{{ "{:,.0f}".format(plot.price|float) if plot.price else "0" }}</td>
+                                <td class="text-success fw-semibold">{{ "{:,.0f}".format(plot.paid|float) if plot.paid else "0" }}</td>
+                                <td class="text-danger fw-bold">
+                                    {{ "{:,.0f}".format((plot.price|float) - (plot.paid|float)) }}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4 fw-medium">No individual plots linked to your account profile registry.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
-        <!-- Right Side: Chart.js Visualization -->
         <div class="col-md-4">
-            <h5 class="mb-4 text-muted">Payment Progress</h5>
-            <div class="card p-4 text-center border-0 shadow-sm">
-                <div style="position: relative; height: 250px;">
+            <h5 class="mb-4 text-muted fw-bold text-uppercase small" style="letter-spacing: 0.5px;">Payment Progress</h5>
+            <div class="card p-4 text-center border-0 shadow-sm rounded-3 bg-white">
+                <div style="position: relative; height: 250px; display: flex; justify-content: center; align-items: center;">
                     <canvas id="myChart"></canvas>
                 </div>
-                <hr>
+                <hr class="text-muted opacity-25">
                 <div class="mt-2">
-                    <p class="mb-1 text-muted small">Total Paid</p>
-                    <h4 class="text-success">KES {{ "{:,.0f}".format(paid) }}</h4>
+                    <p class="mb-1 text-muted small text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">Total Paid Portfolio Funds</p>
+                    <h3 class="text-success fw-bold">KES {{ "{:,.0f}".format(paid|float) if paid else "0" }}</h3>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Chart.js Logic -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -62,10 +83,10 @@
         new Chart(ctx, {
             type: 'doughnut',
             data: {
-                labels: ['Paid', 'Balance'],
+                labels: ['Paid Amount', 'Outstanding Balance'],
                 datasets: [{
-                    data: [{{ paid }}, {{ balance }}],
-                    backgroundColor: ['#28a745', '#dc3545'],
+                    data: [{{ paid if paid else 0 }}, {{ balance if balance else 0 }}],
+                    backgroundColor: ['#28a745', '#d92525'],
                     borderWidth: 2,
                     borderColor: '#ffffff'
                 }]
@@ -74,7 +95,12 @@
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { position: 'bottom' }
+                    legend: { 
+                        position: 'bottom',
+                        labels: {
+                            font: { family: 'Inter', weight: '600', size: 12 }
+                        }
+                    }
                 }
             }
         });

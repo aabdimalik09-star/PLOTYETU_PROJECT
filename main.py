@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, redirect, url_for, session, flash
+from flask import Flask, render_template, request, redirect, url_for, session,flash 
+
 from database import get_all_plots, get_user_by_email, get_user_stats, get_user_plots
 from database import create_plot, record_payment, get_all_plots, check_user
 
@@ -67,7 +68,7 @@ def admin():
     if 'user_id' not in session:
         return redirect(url_for('login'))
     
-    # We only use get_all_plots() which IS in your database.py
+    # We only use get_all_plots() which IS in my database.py
     all_plots = get_all_plots()   
     return render_template('admin.html', all_plots=all_plots)
 

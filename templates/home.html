@@ -2,196 +2,254 @@
 
 {% block content %}
 <style>
-    .hero { padding: 80px 0; background-color: #fcfcfc; text-align: center; border-bottom: 1px solid #eee; }
-    .prop-card { border: 1px solid #eee; background: #fff; margin-bottom: 30px; transition: 0.3s; }
-    .prop-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-    .prop-img { height: 220px; width: 100%; object-fit: cover; }
-    .price-tag { font-weight: 700; color: #111; font-size: 1.1rem; }
-    .status-badge { font-size: 0.65rem; font-weight: 700; padding: 4px 8px; border-radius: 2px; text-transform: uppercase; }
-    .status-available { background: #e8f5e9; color: #2e7d32; }
-    .status-sold { background: #ffebee; color: #c62828; }
+    /* Premium Corporate Real Estate Hero Area CSS Matrix */
+    .hero-portal-section {
+        padding: 120px 0 90px 0;
+        /* Beautiful green gated community layout with organized property plots */
+        background: linear-gradient(to right, rgba(15, 44, 89, 0.95) 40%, rgba(15, 44, 89, 0.4)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600') center/cover no-repeat;
+        color: #ffffff;
+    }
+    .hero-portal-section h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; text-transform: uppercase; }
+    .hero-portal-section h1 span { color: var(--corporate-accent); }
+    .hero-portal-section p { font-size: 1.2rem; color: #cbd5e1; max-width: 600px; font-weight: 400; line-height: 1.6; }
+    
+    /* Interactive Filter Widget Bar */
+    .filter-widget-container { background: #ffffff; padding: 24px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-top: -40px; position: relative; z-index: 10; border-bottom: 4px solid var(--corporate-accent); }
+    
+    /* Trust Metrics Ribbon Pillar Blocks */
+    .metric-pillar-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 25px; transition: all 0.3s ease; height: 100%; }
+    .metric-pillar-card:hover { border-color: var(--corporate-accent); transform: translateY(-4px); }
+    .metric-icon-box { width: 50px; height: 50px; background: rgba(217, 37, 37, 0.08); color: var(--corporate-accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: bold; margin-bottom: 15px; }
+
+    /* Introduction Section */
+    .corporate-intro-area { padding: 90px 0; background-color: #ffffff; }
+    .accent-bar { width: 60px; height: 4px; background-color: var(--corporate-accent); margin-bottom: 20px; }
+
+    /* Serviced Housing Framework Program Block Layout */
+    .buy-build-banner { background-color: var(--corporate-dark); color: #ffffff; padding: 40px; border-radius: 12px; position: relative; overflow: hidden; }
+    .buy-build-banner::after { content: ''; position: absolute; right: 0; top: 0; width: 40%; height: 100%; background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800') center/cover; opacity: 0.15; }
+
+    /* Property Catalog Section Grid Cards */
+    .catalog-wrapper-grid { padding: 90px 0; background-color: #f8fafc; }
+    .estate-showcase-card { background: #ffffff; border: none; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%; display: flex; flex-direction: column; }
+    .estate-showcase-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(15, 44, 89, 0.12); }
+    
+    .media-frame { position: relative; height: 240px; overflow: hidden; background-color: #e2e8f0; }
+    .media-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .estate-showcase-card:hover .media-frame img { transform: scale(1.05); }
+    
+    /* Floating Badges */
+    .badge-deed-guarantee { position: absolute; top: 15px; left: 15px; background: var(--corporate-accent); color: white; font-size: 0.7rem; font-weight: 800; padding: 6px 14px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 3px 6px rgba(217, 37, 37, 0.3); }
+    .badge-amenity-status { position: absolute; top: 15px; right: 15px; background: var(--corporate-dark); color: white; font-size: 0.7rem; font-weight: 800; padding: 6px 14px; border-radius: 4px; text-transform: uppercase; }
+    
+    .pricing-ledger-box { background: #f8fafc; padding: 15px; border-radius: 6px; margin-bottom: 15px; border-left: 4px solid var(--corporate-accent); }
+    .price-value-tag { color: var(--corporate-accent); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px; }
+    
+    .btn-portal-booking { background-color: var(--corporate-dark); color: white !important; font-weight: 700; width: 100%; padding: 12px; border-radius: 6px; text-align: center; border: none; transition: background 0.2s; text-decoration: none; display: block; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; }
+    .btn-portal-booking:hover { background-color: var(--corporate-accent); }
+
+    /* Footer Social Circle Framework Setup */
+    .social-circle-wrapper { display: flex; gap: 12px; margin-top: 20px; }
+    .social-circle-btn { 
+        width: 40px; 
+        height: 40px; 
+        display: inline-flex; 
+        align-items: center; 
+        justify-content: center; 
+        border-radius: 50%; 
+        font-size: 1.1rem; 
+        transition: transform 0.2s, opacity 0.2s; 
+        text-decoration: none; 
+    }
+    .social-circle-btn:hover { transform: scale(1.1); opacity: 0.9; }
 </style>
 
-<div class="hero">
+<div class="hero-portal-section">
     <div class="container">
-        <h1 class="fw-bold display-5">PlotYetu Property Listings</h1>
-        <p class="text-muted">Premium land and plots for sale across Kenya</p>
+        <div class="row">
+            <div class="col-lg-7 text-start">
+                <h1>Affordable Plots For Sale With <span>Ready Title Deeds</span> In Kenya</h1>
+                <p class="my-4 text-light-50">We purchase land, subdivide it, obtain every required regulatory approval, and sell directly to you with value-added structural amenities ready from day one.</p>
+                <div class="d-flex gap-3">
+                    <a href="#explore-catalog" class="btn btn-danger btn-lg px-4 py-3 fw-bold rounded-1 shadow text-uppercase small" style="font-size:0.85rem; background-color: var(--corporate-accent);">View Active Projects</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold rounded-1 small" style="font-size:0.85rem;">Client Portal Gateway</a>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
-<div class="container py-5">
-    <div class="row g-4">
+<div class="container">
+    <div class="filter-widget-container text-dark">
+        <form class="row g-3 align-items-center">
+            <div class="col-md-4 text-start">
+                <label class="small fw-bold text-muted mb-1 text-uppercase" style="font-size:0.7rem; letter-spacing:0.5px;">Search Region Destination</label>
+                <select class="form-select border-secondary-subtle py-2 font-monospace small text-dark">
+                    <option selected>All Prime Hubs (Kikuyu, Ngong, Nairobi)</option>
+                    <option>Kikuyu Corridor (Gikambura, Thigio)</option>
+                    <option>Ngong Belt (Kibiko, Kimuka)</option>
+                    <option>Nairobi Metropolis Hotspots</option>
+                </select>
+            </div>
+            <div class="col-md-4 text-start">
+                <label class="small fw-bold text-muted mb-1 text-uppercase" style="font-size:0.7rem; letter-spacing:0.5px;">Maximum Investment Cap</label>
+                <select class="form-select border-secondary-subtle py-2 font-monospace small text-dark">
+                    <option selected>Show All Budget Brackets</option>
+                    <option>Below KES 1,000,000</option>
+                    <option>KES 1,000,000 - KES 2,000,000</option>
+                    <option>Above KES 2,000,000</option>
+                </select>
+            </div>
+            <div class="col-md-4 d-grid mt-md-4">
+                <button type="button" class="btn btn-danger py-2.5 fw-bold text-uppercase small" style="background-color: var(--corporate-accent); letter-spacing: 0.5px;"><i class="fa-solid fa-magnifying-glass me-2"></i>Filter Investment Options</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="container mt-5 pt-4">
+    <div class="row g-4 text-start">
+        <div class="col-md-4">
+            <div class="metric-pillar-card">
+                <div class="metric-icon-box"><i class="fa-solid fa-file-shield"></i></div>
+                <h5 class="fw-bold text-dark">Titles Within 30 Days</h5>
+                <p class="small text-muted mb-0">We completely process, register, and close clean freehold title documents before listing any project asset out on the catalog index market.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric-pillar-card">
+                <div class="metric-icon-box"><i class="fa-solid fa-calculator"></i></div>
+                <h5 class="fw-bold text-dark">All-Inclusive Fixed Rates</h5>
+                <p class="small text-muted mb-0">Our valuation cash price ledger completely accounts for title processing, documentation updates, transfer fees, and government tax stamps.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric-pillar-card">
+                <div class="metric-icon-box"><i class="fa-solid fa-faucet-drip"></i></div>
+                <h5 class="fw-bold text-dark">Infrastructure Ready</h5>
+                <p class="small text-muted mb-0">Every listing features piped water mains, electricity lines, clear beacon boundaries, and well-graded structural access roads.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="corporate-intro-area">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 text-start">
+                <span class="text-danger fw-bold text-uppercase small" style="letter-spacing:1px;">Trusted Land Investment Partner</span>
+                <h2 class="fw-bold text-dark mt-2" style="font-size: 2.3rem; letter-spacing: -0.5px;">Transforming Vacant Landscapes Into Vibrant Communities</h2>
+                <div class="accent-bar"></div>
+                <p class="text-muted mb-3">PlotYetu Limited operates as a premier land selling and development establishment specializing in fully serviced residential parcels inside expanding metro corridors.</p>
+                <p class="text-muted mb-4">Unlike speculative broker agents, we own what we list. We guide diaspora and local buyers through transparent, stress-free real estate acquisitions with institutional legal tracking models built into our master framework.</p>
+                
+                <div class="buy-build-banner text-start">
+                    <h5 class="fw-bold text-white mb-2"><i class="fa-solid fa-helmet-safety text-danger me-2"></i>The Integrated Serviced Housing Model</h5>
+                    <p class="small text-light-50 mb-0">Combine your title land purchase with architectural construction files. We provide pre-approved structural layouts (Bungalows & Maisonettes), secure bank finance coordination, and asset tracking under a singular contract ecosystem.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800" class="img-fluid rounded-3 shadow-sm border" alt="Strategic Corporate Project Showcase">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="catalog-wrapper-grid" id="explore-catalog">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-danger fw-bold text-uppercase small" style="letter-spacing:1.5px;">Available Stock Profiles</span>
+            <h2 class="fw-bold text-dark mt-1" style="font-size: 2.2rem; letter-spacing: -0.5px;">Active Real Estate Capital Investments</h2>
+            <div class="mx-auto bg-danger mt-2" style="width: 60px; height: 3px;"></div>
+        </div>
         
-        <!-- Plot 1: Runda -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-available">Available</span>
-                    <h6 class="text-muted small mb-1">PLT-001</h6>
-                    <h5 class="fw-bold">Runda, Nairobi</h5>
-                    <p class="small text-muted mb-3">Size: 50x100</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 5,500,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
+        {% set property_images = [
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=600&auto=format&fit=crop'
+        ] %}
+
+        <div class="row g-4">
+            {% for plot in plots %}
+            <div class="col-md-6 col-lg-4">
+                <div class="estate-showcase-card">
+                    <div class="media-frame">
+                        <span class="badge-deed-guarantee"><i class="fa-solid fa-certificate me-1"></i> Title Ready</span>
+                        <span class="badge-amenity-status"><i class="fa-solid fa-bolt me-1"></i> Serviced Unit</span>
+                        
+                        {% if plot.image_url %}
+                            <img src="{{ plot.image_url }}" alt="{{ plot.project_name }}">
+                        {% else %}
+                            <img src="{{ property_images[loop.index0 % property_images|length] }}" alt="{{ plot.project_name }}">
+                        {% endif %}
+                    </div>
+                    <div class="p-4 flex-grow-1 d-flex flex-column text-start">
+                        <h4 class="fw-bold text-dark mb-1" style="font-size: 1.3rem; letter-spacing: -0.3px;">{{ plot.project_name }}</h4>
+                        <p class="text-muted small mb-3"><i class="fa-solid fa-location-dot text-danger me-1"></i> {{ plot.location }}</p>
+                        
+                        <div class="row mb-3 g-2 text-secondary small border-bottom pb-3">
+                            <div class="col-6"><i class="fa-solid fa-maximize text-muted me-1"></i> Size: <strong>50 x 100 ft</strong></div>
+                            <div class="col-6 text-end"><i class="fa-solid fa-hashtag text-muted me-1"></i> Plot No: <strong class="text-dark">#{{ plot.plot_number }}</strong></div>
+                        </div>
+                        
+                        <div class="pricing-ledger-box mt-auto">
+                            <span class="text-muted d-block small mb-1" style="font-size: 0.7rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">All-Inclusive Cash Pricing</span>
+                            <div class="price-value-tag">KES {{ "{:,.0f}".format(plot.price|float) }}</div>
+                        </div>
+                        
+                        <a href="{{ url_for('login') }}" class="btn-portal-booking">Book Free Site Visit</a>
                     </div>
                 </div>
             </div>
-        </div>
-
-        <!-- Plot 2: Syokimau -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-sold">Sold</span>
-                    <h6 class="text-muted small mb-1">PLT-002</h6>
-                    <h5 class="fw-bold">Syokimau, Machakos</h5>
-                    <p class="small text-muted mb-3">Size: 40x80</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 2,500,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
-                    </div>
+            {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="p-5 border bg-white rounded-3">
+                    <i class="fa-solid fa-circle-exclamation text-muted fs-2 mb-3"></i>
+                    <p class="mb-0 text-muted fw-bold">No active real estate listings matched inside the database registries.</p>
                 </div>
             </div>
+            {% endfor %}
         </div>
+    </div>
+</div>
 
-        <!-- Plot 3: Kitengela -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-available">Available</span>
-                    <h6 class="text-muted small mb-1">PLT-003</h6>
-                    <h5 class="fw-bold">Kitengela, Kajiado</h5>
-                    <p class="small text-muted mb-3">Size: 50x100</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 1,800,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
-                    </div>
+<div class="bg-dark text-white py-5" style="background-color: var(--corporate-dark) !important; border-top: 4px solid var(--corporate-accent);">
+    <div class="container">
+        <div class="row g-4 text-start">
+            <div class="col-md-4">
+                <h5 class="fw-bold text-white mb-3">PLOTYETU LIMITED</h5>
+                <p class="small text-muted mb-3">Kenya's emerging transparent provider of value-added residential land allotments and turnkey housing construction processes.</p>
+                
+                <div class="social-circle-wrapper">
+                    <a href="#" class="social-circle-btn" style="background: #1877F2 !important; color: white !important;"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-circle-btn" style="background: #25D366 !important; color: white !important;"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="social-circle-btn" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) !important; color: white !important;"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-circle-btn" style="background: #FF0000 !important; color: white !important;"><i class="fa-brands fa-youtube"></i></a>
                 </div>
             </div>
-        </div>
-
-        <!-- Plot 4: Thika Greens -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-available">Available</span>
-                    <h6 class="text-muted small mb-1">PLT-004</h6>
-                    <h5 class="fw-bold">Thika Greens, Kiambu</h5>
-                    <p class="small text-muted mb-3">Size: 100x100</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 8,500,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
-                    </div>
-                </div>
+            <div class="col-md-4">
+                <h5 class="fw-bold text-white mb-3">Metropolitan Offices</h5>
+                <ul class="list-unstyled small text-muted mb-0">
+                    <li class="mb-2"><i class="fa-solid fa-building me-2 text-danger"></i><strong>Kikuyu Corridor:</strong> Suite 4, High-Way Plaza, along Dagoretti Rd</li>
+                    <li><i class="fa-solid fa-building me-2 text-danger"></i><strong>Ngong Sector Branch:</strong> Milele Mall Office Compound, Ground Floor</li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5 class="fw-bold text-white mb-3">Headquarters Contact</h5>
+                <p class="small text-muted mb-2"><i class="fa-solid fa-location-dot text-danger me-2"></i>Real Towers, 4th Floor, Upperhill, Nairobi, Kenya</p>
+                <p class="small text-muted mb-2"><i class="fa-solid fa-phone text-danger me-2"></i>+254 701 293 199</p>
+                <p class="small text-muted"><i class="fa-solid fa-envelope text-danger me-2"></i>customerservice@plotyetu.co.ke</p>
             </div>
         </div>
-
-        <!-- Plot 5: Kamulu -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-available">Available</span>
-                    <h6 class="text-muted small mb-1">PLT-005</h6>
-                    <h5 class="fw-bold">Kamulu, Nairobi</h5>
-                    <p class="small text-muted mb-3">Size: 50x100</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 1,200,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
-                    </div>
-                </div>
-            </div>
+        <hr class="mt-4 opacity-25">
+        <div class="text-center small text-muted">
+            PLOTYETU LAND REGISTRY & DEVELOPMENT PORTAL © 2026 — DISSERTATION ASSIGNMENT FRAMEWORK
         </div>
-
-        <!-- Plot 6: Ruiru -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-sold">Sold</span>
-                    <h6 class="text-muted small mb-1">PLT-006</h6>
-                    <h5 class="fw-bold">Ruiru, Kiambu</h5>
-                    <p class="small text-muted mb-3">Size: 40x60</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 3,200,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Plot 7: Kiserian -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1500076656116-558758c991c1?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-available">Available</span>
-                    <h6 class="text-muted small mb-1">PLT-007</h6>
-                    <h5 class="fw-bold">Kiserian, Kajiado</h5>
-                    <p class="small text-muted mb-3">Size: 50x100</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 1,500,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Plot 8: Malindi -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-available">Available</span>
-                    <h6 class="text-muted small mb-1">PLT-008</h6>
-                    <h5 class="fw-bold">Malindi, Kilifi</h5>
-                    <p class="small text-muted mb-3">Size: 1 Acre</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 4,500,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Plot 9: Naivasha -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1592595894519-3221b4a94fd8?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-available">Available</span>
-                    <h6 class="text-muted small mb-1">PLT-009</h6>
-                    <h5 class="fw-bold">Naivasha, Nakuru</h5>
-                    <p class="small text-muted mb-3">Size: 50x100</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 2,800,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Plot 10: Joska -->
-        <div class="col-md-4">
-            <div class="prop-card">
-                <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500" class="prop-img">
-                <div class="p-4">
-                    <span class="status-badge status-available">Available</span>
-                    <h6 class="text-muted small mb-1">PLT-010</h6>
-                    <h5 class="fw-bold">Joska, Machakos</h5>
-                    <p class="small text-muted mb-3">Size: 50x100</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="price-tag">KES 950,000</span>
-                        <a href="#" class="btn btn-sm btn-outline-dark">Details</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     </div>
 </div>
 {% endblock %}

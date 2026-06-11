@@ -1,51 +1,66 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container-fluid bg-light min-vh-100 d-flex align-items-center justify-content-center">
-    <div class="card border-0 rounded-0 shadow-sm p-5" style="max-width: 450px; width: 100%;">
+<style>
+    :root { 
+        --corporate-dark: #0f2c59; 
+        --corporate-accent: #d92525; 
+        --corporate-bg: #f4f7fa; 
+    }
+    /* Smooth background for the login section */
+    .login-viewport {
+        background-color: var(--corporate-bg);
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 0;
+    }
+    .login-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        max-width: 450px;
+        width: 100%;
+        padding: 40px;
+    }
+</style>
+
+<div class="login-viewport">
+    <div class="login-card">
         
-        <!-- PlotYetu Branding -->
-        <div class="text-center mb-5">
-            <h2 class="fw-light text-uppercase mb-1" style="letter-spacing: 5px;">Login</h2>
-            <p class="text-muted small text-uppercase" style="letter-spacing: 2px;">Access Your Property Statement</p>
+        <div class="text-center mb-4">
+            <span class="text-danger fw-bold text-uppercase small" style="letter-spacing:1.5px;">Investor Gateway</span>
+            <h2 class="fw-bold text-dark mt-1" style="font-size: 1.8rem;">Portal Log In</h2>
+            <p class="text-muted small">Access Your Verified Property Statement</p>
+            <div class="mx-auto bg-danger mt-2" style="width: 40px; height: 3px;"></div>
         </div>
 
-        <!-- Flash Messages for Errors (e.g., Invalid Password) -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            {% for category, message in messages %}
-              <div class="alert alert-{{ category }} rounded-0 small text-uppercase py-2" role="alert">
-                {{ message }}
-              </div>
-            {% endfor %}
-          {% endif %}
-        {% endwith %}
-
-        <!-- Form starts here -->
         <form action="{{ url_for('login_post') }}" method="POST">
             
-            <!-- Email Field -->
-            <div class="mb-4">
-                <label for="email" class="form-label text-uppercase small fw-bold" style="letter-spacing: 1px;">Email Address</label>
-                <input type="email" name="email" id="email" class="form-control rounded-0 border-dark py-2" placeholder="e.g. name@example.com" required>
+            <div class="mb-3">
+                <label for="email" class="form-label text-uppercase small fw-bold text-secondary" style="letter-spacing: 0.5px;">Email Address</label>
+                <input type="email" name="email" id="email" class="form-control py-2 font-monospace text-dark" placeholder="name@example.com" required>
             </div>
 
-            <!-- Password Field (Now visible and required) -->
             <div class="mb-4">
-                <label for="password" class="form-label text-uppercase small fw-bold" style="letter-spacing: 1px;">Password</label>
-                <input type="password" name="password" id="password" class="form-control rounded-0 border-dark py-2" placeholder="••••••••" required>
+                <label for="password" class="form-label text-uppercase small fw-bold text-secondary" style="letter-spacing: 0.5px;">Password</label>
+                <input type="password" name="password" id="password" class="form-control py-2 font-monospace text-dark" placeholder="••••••••" required>
             </div>
 
-            <!-- Submit Button -->
-            <div class="d-grid gap-2 mt-5">
-                <button type="submit" class="btn btn-dark rounded-0 text-uppercase py-3 fw-bold" style="letter-spacing: 2px;">
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn text-white py-2.5 fw-bold text-uppercase small" style="background-color: var(--corporate-dark); border: none; letter-spacing: 1px; border-radius: 6px;">
                     Enter Portal
                 </button>
             </div>
 
-            <div class="text-center mt-4">
-                <a href="{{ url_for('home') }}" class="text-decoration-none text-muted small text-uppercase" style="letter-spacing: 1px;">
-                    ← Back to Collection
+            <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top small">
+                <a href="{{ url_for('home') }}" class="text-decoration-none text-secondary fw-semibold">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Back to Main
+                </a>
+                <a href="{{ url_for('register') }}" class="text-decoration-none text-danger fw-bold">
+                    Register Profile
                 </a>
             </div>
             
